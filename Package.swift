@@ -5,6 +5,7 @@ let package = Package(
     name: "ChaosKit",
     platforms: [
         .iOS(.v15),
+        .visionOS(.v1),
         .macOS(.v12),
         .tvOS(.v15),
         .watchOS(.v8),

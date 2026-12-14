@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.1] - 2026-12-14
+
+### Fixed
+- visionOS builds now report `visionos` on events, device metadata and new attribution records. iOS builds continue to report `ios`.
+- Declared visionOS 1.0 support in the package manifest.
+
 ## [0.2.0] - 2026-11-18
 
 ### Fixed

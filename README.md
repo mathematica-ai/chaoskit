@@ -6,13 +6,13 @@
 | Surface | Package |
 |---------|---------|
 | Web / RN / Node | `p1-chaos-tracker` (JS) |
-| **iOS / SwiftUI / UIKit** | **ChaosKit** (this repo) |
+| **iOS / visionOS / SwiftUI / UIKit** | **ChaosKit** (this repo) |
 
 Wire format matches `POST {apiBase}/ingest` (see p1-chaos-data `BACKEND_EVENT_SCHEMA.md`).
 
 ## Requirements
 
-- iOS 15+ (also macOS 12+ for host tools/tests)
+- iOS 15+ and visionOS 1+ (also macOS 12+ for host tools/tests)
 - Swift 5.9+
 - Xcode 15+
 
@@ -32,7 +32,7 @@ https://github.com/mathematica-ai/chaoskit.git
 
 ```swift
 dependencies: [
-  .package(url: "https://github.com/mathematica-ai/chaoskit.git", from: "0.2.0"),
+  .package(url: "https://github.com/mathematica-ai/chaoskit.git", from: "0.2.1"),
 ],
 targets: [
   .target(name: "YourApp", dependencies: ["ChaosKit"]),

@@ -20,7 +20,7 @@ import Foundation
 /// }
 /// ```
 public enum ChaosKitModule {
-    public static let version = "0.2.0"
+    public static let version = "0.2.1"
 
     /// The bundled privacy manifest (UserDefaults required-reason declaration).
     static var privacyManifestURL: URL? {

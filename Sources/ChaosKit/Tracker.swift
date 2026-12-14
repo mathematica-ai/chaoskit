@@ -120,6 +120,12 @@ struct ChaosURLSessionTransport: ChaosTransport {
 /// hold it; public entry points take it once and never across an `await`.
 /// Network sends happen outside the lock, and flushes are single-flight.
 public final class ChaosTracker: @unchecked Sendable {
+    #if os(visionOS)
+    static let platform = "visionos"
+    #else
+    static let platform = "ios"
+    #endif
+
     public static let shared = ChaosTracker()
 
     private let lock = NSLock()
@@ -214,7 +220,7 @@ public final class ChaosTracker: @unchecked Sendable {
         // Assessed ONCE: one verdict fills all three fields.
         let botAssessment = ChaosBot.assess(userAgent: config.userAgent)
         var device: [String: ChaosJSON] = [
-            "platform": .string("ios"),
+            "platform": .string(ChaosTracker.platform),
             "bot_assessment": .object([
                 "flags": .object(botAssessment.flags.mapValues { .bool($0) }),
                 "score": .number(Double(botAssessment.score)),
@@ -640,7 +646,7 @@ public final class ChaosTracker: @unchecked Sendable {
             visitorId: visitorId,
             sessionId: overrideSessionId ?? sessionId,
             siteId: siteId,
-            platform: "ios",
+            platform: ChaosTracker.platform,
             platformVersion: systemVersion,
             screen: currentScreen,
             data: data
@@ -866,11 +872,11 @@ public final class ChaosTracker: @unchecked Sendable {
         }
         let landing = t.timeIntervalSince1970 * 1000
         var fresh: [String: ChaosJSON] = [
-            "platform": .string("ios"),
+            "platform": .string(ChaosTracker.platform),
             "landing_ts": .number(landing),
             "landing_hostname": .null,
         ]
-        var plain: [String: Any] = ["platform": "ios", "landing_ts": landing]
+        var plain: [String: Any] = ["platform": ChaosTracker.platform, "landing_ts": landing]
         if let initial {
             if let utm = initial.utm {
                 fresh["utm"] = .object(utm.mapValues { .string($0) })

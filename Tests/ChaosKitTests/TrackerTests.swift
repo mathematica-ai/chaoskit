@@ -142,7 +142,11 @@ final class TrackerTests: XCTestCase {
         let views = transport.delivered(ofType: "screen_view")
         XCTAssertEqual(views.count, 1)
         XCTAssertEqual(views.first?["site_id"] as? String, "test")
+        #if os(visionOS)
+        XCTAssertEqual(views.first?["platform"] as? String, "visionos")
+        #else
         XCTAssertEqual(views.first?["platform"] as? String, "ios")
+        #endif
         XCTAssertNil(storage.get(ChaosCore.pendingBufferKey))
 
         let request = transport.requests.first
